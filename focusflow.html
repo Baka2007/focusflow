@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow — Studio Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="app-wrapper">
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-box">⚡</div>
+                <div>
+                    <h1>FocusFlow</h1>
+                    <span class="subtitle">PRO PRODUCTIVITY STUDIO</span>
+                </div>
+            </div>
+            <div class="streak-badge">
+                <span class="fire">🔥</span> <span id="completedCount">0</span> Sessions Today
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <!-- Timer & Audio Section -->
+            <section class="card timer-card">
+                <div class="timer-tabs">
+                    <button class="tab-btn active" data-mode="work">Focus</button>
+                    <button class="tab-btn" data-mode="short">Short Break</button>
+                    <button class="tab-btn" data-mode="long">Long Break</button>
+                </div>
+
+                <div class="ring-container">
+                    <svg class="progress-ring" width="240" height="240">
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#6366f1" />
+                                <stop offset="100%" stop-color="#a855f7" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="ring-bg" cx="120" cy="120" r="100"></circle>
+                        <circle class="ring-progress" id="progressRing" cx="120" cy="120" r="100"></circle>
+                    </svg>
+                    <div class="ring-content">
+                        <div class="time" id="timeDisplay">25:00</div>
+                        <div class="timer-status" id="timerStatus">READY TO FOCUS</div>
+                    </div>
+                </div>
+
+                <div class="timer-controls">
+                    <button id="startBtn" class="glow-btn">Start Session</button>
+                    <button id="resetBtn" class="icon-btn" title="Reset Timer">↺</button>
+                </div>
+
+                <div class="sound-section">
+                    <div class="section-title">AMBIENT ATMOSPHERE</div>
+                    <div class="sound-grid">
+                        <button class="sound-card" id="rainBtn">
+                            <span class="sound-icon">🌧️</span>
+                            <span class="sound-label">Rainfall</span>
+                            <div class="equalizer"><span></span><span></span><span></span></div>
+                        </button>
+                        <button class="sound-card" id="noiseBtn">
+                            <span class="sound-icon">📻</span>
+                            <span class="sound-label">White Noise</span>
+                            <div class="equalizer"><span></span><span></span><span></span></div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Section -->
+            <section class="card task-card">
+                <div class="task-header">
+                    <h2>Session Goals</h2>
+                    <span class="task-count" id="taskCount">0 tasks</span>
+                </div>
+
+                <div class="task-input-box">
+                    <input type="text" id="taskInput" placeholder="What are you working on next?" autocomplete="off">
+                    <button id="addTaskBtn" class="add-btn">+</button>
+                </div>
+
+                <ul id="taskList" class="task-list">
+                    <!-- Loaded dynamically -->
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
